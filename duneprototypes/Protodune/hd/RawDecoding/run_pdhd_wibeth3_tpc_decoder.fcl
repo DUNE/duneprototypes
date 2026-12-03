@@ -1,11 +1,13 @@
 #include "HDF5RawInput3.fcl"
 #include "PDHDDataInterfaceWIBEth3.fcl"
+#include "PDHDTriggerReader3.fcl"
 #include "run_pdhd_tpc_decoder.fcl"
 
 source: @local::hdf5rawinput3
 
 physics.producers.tpcrawdecoder.DecoderToolParams: @local::PDHDDataInterfaceWIBEth3Defaults
 physics.producers.tpcrawdecoder.OutputStatusTree: true
+physics.producers.trigrawdecoder: @local::PDHDTriggerReader3Defaults
 
 # redefine services block since we don't want to instantiate
 # the HDF5RawFile2Service which is included in run_pdhd_tpc_decoder.fcl
